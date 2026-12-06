@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ejercicio 5 - Reglas CSS</title>
+<style>
+/* 1. Textos enfatizados dentro de cualquier título: rojos */
+h1 em, h2 em, h3 em, h4 em, h5 em, h6 em { color: red; }
+
+/* 2. Elementos con atributo href dentro de un párrafo que está dentro de un bloque: negros */
+div p *[href] { color: black; }
+
+/* 3. Listas no ordenadas dentro del bloque "ultimo": amarillo; si es un enlace: azul */
+#ultimo ul { color: yellow; }
+#ultimo ul a[href] { color: blue; }
+
+/* 4. Elemento "importante" dentro de un bloque: verde; dentro de un título: rojo */
+div #importante { color: green; }
+h1 #importante, h2 #importante, h3 #importante,
+h4 #importante, h5 #importante, h6 #importante { color: red; }
+
+/* 5. h1 con atributo title (cualquier valor): azul */
+h1[title] { color: blue; }
+
+/* 6. Enlaces en listas ordenadas: azul sin visitar, violeta visitados, sin subrayado */
+ol a:link { color: blue; text-decoration: none; }
+ol a:visited { color: violet; text-decoration: none; }
+
+/* Solo para que se vea el amarillo sobre fondo claro */
+#ultimo { background: #555; padding: 4px 12px; }
+</style>
+</head>
+<body>
+<h2>1. Un título con <em>texto enfatizado</em> (rojo) y texto normal</h2>
+<p>Un párrafo con <em>énfasis</em> fuera de un título (no cambia).</p>
+
+<div>
+  <p>2. Párrafo dentro de un bloque con <a href="#">un enlace negro</a>.</p>
+</div>
+<p>Párrafo fuera de un bloque con <a href="#">un enlace</a> (color normal).</p>
+
+<div id="ultimo">
+  <ul>
+    <li>3. Ítem de lista en amarillo</li>
+    <li><a href="https://www.w3.org/">Enlace a otra página en azul</a></li>
+  </ul>
+</div>
+
+<div>
+  <span id="importante">4. "importante" dentro de un bloque: verde</span>
+  <h3>Título con <span id="importante">"importante" en rojo</span></h3>
+</div>
+
+<h1 title="cualquier valor">5. h1 con title: azul</h1>
+<h1>h1 sin title: color normal</h1>
+
+<ol>
+  <li><a href="https://www.w3.org/">6. Enlace en lista ordenada (azul / violeta si fue visitado)</a></li>
+</ol>
+
+<p><small>Nota: en el punto 4 se repite el id "importante" solo para mostrar ambos casos; en un documento real el id debe ser único (o usar una clase <code>.importante</code>).</small></p>
+</body>
+</html>
